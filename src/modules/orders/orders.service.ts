@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  BadRequestException,
+} from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
 import { OrderStatus, Prisma } from '@prisma/client';
 
@@ -32,9 +36,13 @@ export class OrdersService {
     // 2. Validate stock & calculate
     let subtotal = new Prisma.Decimal(0);
     for (const item of cart.items) {
-      const avail = (item.variant.inventory?.quantity ?? 0) - (item.variant.inventory?.reserved ?? 0);
+      const avail =
+        (item.variant.inventory?.quantity ?? 0) -
+        (item.variant.inventory?.reserved ?? 0);
       if (avail < item.quantity) {
-        throw new BadRequestException(`Not enough stock for ${item.product.name}`);
+        throw new BadRequestException(
+          `Not enough stock for ${item.product.name}`,
+        );
       }
       subtotal = subtotal.plus(item.variant.price.mul(item.quantity));
     }
@@ -43,7 +51,9 @@ export class OrdersService {
     let discountAmount = new Prisma.Decimal(0);
     let couponId: string | undefined;
     if (dto.couponCode) {
-      const coupon = await this.prisma.coupon.findUnique({ where: { code: dto.couponCode } });
+      const coupon = await this.prisma.coupon.findUnique({
+        where: { code: dto.couponCode },
+      });
       if (coupon && coupon.isActive && new Date() < coupon.expiresAt) {
         if (coupon.type === 'PERCENTAGE') {
           discountAmount = subtotal.mul(coupon.value).div(100);
@@ -122,7 +132,11 @@ export class OrdersService {
         orderBy: { createdAt: 'desc' },
         include: {
           items: {
-            include: { product: { include: { images: { where: { isPrimary: true }, take: 1 } } } },
+            include: {
+              product: {
+                include: { images: { where: { isPrimary: true }, take: 1 } },
+              },
+            },
           },
           payment: true,
         },
@@ -138,7 +152,9 @@ export class OrdersService {
       include: {
         items: {
           include: {
-            product: { include: { images: { where: { isPrimary: true }, take: 1 } } },
+            product: {
+              include: { images: { where: { isPrimary: true }, take: 1 } },
+            },
             variant: true,
           },
         },
@@ -166,7 +182,11 @@ export class OrdersService {
       });
 
       await tx.orderStatusHistory.create({
-        data: { orderId: id, status: OrderStatus.CANCELLED, note: 'Cancelled by customer' },
+        data: {
+          orderId: id,
+          status: OrderStatus.CANCELLED,
+          note: 'Cancelled by customer',
+        },
       });
 
       // Release inventory reservation
@@ -193,7 +213,9 @@ export class OrdersService {
         take: limit,
         orderBy: { createdAt: 'desc' },
         include: {
-          user: { select: { id: true, email: true, firstName: true, lastName: true } },
+          user: {
+            select: { id: true, email: true, firstName: true, lastName: true },
+          },
           _count: { select: { items: true } },
         },
       }),
@@ -205,7 +227,9 @@ export class OrdersService {
   async adminUpdateStatus(id: string, status: OrderStatus, note?: string) {
     return this.prisma.$transaction(async (tx) => {
       const order = await tx.order.update({ where: { id }, data: { status } });
-      await tx.orderStatusHistory.create({ data: { orderId: id, status, note } });
+      await tx.orderStatusHistory.create({
+        data: { orderId: id, status, note },
+      });
 
       // Release reserve when delivered
       if (status === OrderStatus.DELIVERED) {

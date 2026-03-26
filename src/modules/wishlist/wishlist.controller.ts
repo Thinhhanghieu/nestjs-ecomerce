@@ -10,8 +10,13 @@ import { CurrentUser } from '../../common/decorators/current-user.decorator';
 @Controller('wishlist')
 export class WishlistController {
   constructor(private readonly wishlistService: WishlistService) {}
-  @Get() get(@CurrentUser('id') userId: string) { return this.wishlistService.get(userId); }
-  @Post('toggle') toggle(@CurrentUser('id') userId: string, @Body() body: { productId: string }) {
+  @Get() get(@CurrentUser('id') userId: string) {
+    return this.wishlistService.get(userId);
+  }
+  @Post('toggle') toggle(
+    @CurrentUser('id') userId: string,
+    @Body() body: { productId: string },
+  ) {
     return this.wishlistService.toggle(userId, body.productId);
   }
 }

@@ -1,6 +1,12 @@
 import {
-  IsString, IsOptional, IsNumber, IsBoolean,
-  IsEnum, IsArray, ValidateNested, Min,
+  IsString,
+  IsOptional,
+  IsNumber,
+  IsBoolean,
+  IsEnum,
+  IsArray,
+  ValidateNested,
+  Min,
 } from 'class-validator';
 import { Type } from 'class-transformer';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
@@ -22,9 +28,16 @@ export class CreateProductDto {
   @ApiPropertyOptional() @IsOptional() @IsString() description?: string;
   @ApiProperty() @IsNumber() basePrice: number;
   @ApiPropertyOptional() @IsOptional() @IsNumber() salePrice?: number;
-  @ApiPropertyOptional() @IsOptional() @IsEnum(ProductStatus) status?: ProductStatus;
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsEnum(ProductStatus)
+  status?: ProductStatus;
   @ApiPropertyOptional() @IsOptional() @IsBoolean() isFeatured?: boolean;
-  @ApiPropertyOptional() @IsOptional() @IsArray() @IsString({ each: true }) tagIds?: string[];
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  tagIds?: string[];
 
   @ApiPropertyOptional({ type: [CreateProductVariantDto] })
   @IsOptional()
@@ -44,7 +57,11 @@ export class QueryProductDto {
   @IsOptional() @IsBoolean() isFeatured?: boolean;
   @IsOptional() @IsNumber() minPrice?: number;
   @IsOptional() @IsNumber() maxPrice?: number;
-  @IsOptional() @IsString() sortBy?: 'price' | 'createdAt' | 'avgRating' | 'totalSold';
+  @IsOptional() @IsString() sortBy?:
+    | 'price'
+    | 'createdAt'
+    | 'avgRating'
+    | 'totalSold';
   @IsOptional() @IsString() sortOrder?: 'asc' | 'desc';
   @IsOptional() @IsNumber() page?: number;
   @IsOptional() @IsNumber() limit?: number;

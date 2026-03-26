@@ -1,1 +1,0 @@
-{"version":3,"file":"inventory.module.js","sourceRoot":"","sources":["../../../../src/modules/inventory/inventory.module.ts"],"names":[],"mappings":";;;;;;;;;AAAA,2CAAwC;AAAC,2DAAuD;AAAC,iEAA6D;AACxE,IAAM,eAAe,GAArB,MAAM,eAAe;CAAG,CAAA;AAAlB,0CAAe;0BAAf,eAAe;IAA1G,IAAA,eAAM,EAAC,EAAE,WAAW,EAAE,CAAC,0CAAmB,CAAC,EAAE,SAAS,EAAE,CAAC,oCAAgB,CAAC,EAAE,CAAC;GAAc,eAAe,CAAG"}

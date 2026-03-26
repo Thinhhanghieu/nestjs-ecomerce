@@ -1,4 +1,9 @@
-import { Injectable, NotFoundException, BadRequestException, ForbiddenException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  BadRequestException,
+  ForbiddenException,
+} from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
 
 export class CreateReviewDto {
@@ -23,7 +28,9 @@ export class ReviewsService {
       throw new BadRequestException('Can only review after delivery');
     }
 
-    const existing = await this.prisma.review.findUnique({ where: { orderItemId: dto.orderItemId } });
+    const existing = await this.prisma.review.findUnique({
+      where: { orderItemId: dto.orderItemId },
+    });
     if (existing) throw new BadRequestException('Already reviewed this item');
 
     const review = await this.prisma.review.create({
@@ -64,7 +71,9 @@ export class ReviewsService {
         take: limit,
         orderBy: { createdAt: 'desc' },
         include: {
-          user: { select: { firstName: true, lastName: true, avatarUrl: true } },
+          user: {
+            select: { firstName: true, lastName: true, avatarUrl: true },
+          },
         },
       }),
       this.prisma.review.count({ where: { productId } }),

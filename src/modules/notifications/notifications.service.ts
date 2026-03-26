@@ -11,7 +11,8 @@ export class NotificationsService {
     const [data, unreadCount] = await Promise.all([
       this.prisma.notification.findMany({
         where: { userId },
-        skip, take: limit,
+        skip,
+        take: limit,
         orderBy: { createdAt: 'desc' },
       }),
       this.prisma.notification.count({ where: { userId, isRead: false } }),
@@ -27,7 +28,13 @@ export class NotificationsService {
     return { message: 'All notifications marked as read' };
   }
 
-  async create(userId: string, type: NotificationType, title: string, body: string, data?: object) {
+  async create(
+    userId: string,
+    type: NotificationType,
+    title: string,
+    body: string,
+    data?: object,
+  ) {
     return this.prisma.notification.create({
       data: { userId, type, title, body, data },
     });

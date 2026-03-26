@@ -1,9 +1,18 @@
-import { Controller, Get, Post, Put, Delete, Body, Param, UseGuards } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Put,
+  Delete,
+  Body,
+  Param,
+  UseGuards,
+} from '@nestjs/common';
 import { ApiTags, ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
 import { CartService } from './cart.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
-import { IsString, IsNumber, IsPositive, Min } from 'class-validator';
+import { IsString, IsNumber, Min } from 'class-validator';
 
 class AddToCartDto {
   @IsString() productId: string;
@@ -31,7 +40,12 @@ export class CartController {
   @Post('items')
   @ApiOperation({ summary: 'Add item to cart' })
   addItem(@CurrentUser('id') userId: string, @Body() dto: AddToCartDto) {
-    return this.cartService.addItem(userId, dto.productId, dto.variantId, dto.quantity);
+    return this.cartService.addItem(
+      userId,
+      dto.productId,
+      dto.variantId,
+      dto.quantity,
+    );
   }
 
   @Put('items/:id')

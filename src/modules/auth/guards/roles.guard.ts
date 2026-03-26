@@ -1,7 +1,13 @@
-import { Injectable, CanActivate, ExecutionContext, ForbiddenException } from '@nestjs/common';
+import {
+  Injectable,
+  CanActivate,
+  ExecutionContext,
+  ForbiddenException,
+} from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { Role } from '@prisma/client';
 import { ROLES_KEY } from '../decorators/roles.decorator';
+import type { Request } from 'express';
 
 @Injectable()
 export class RolesGuard implements CanActivate {
@@ -15,11 +21,26 @@ export class RolesGuard implements CanActivate {
 
     if (!requiredRoles) return true;
 
-    const { user } = context.switchToHttp().getRequest();
-    const hasRole = requiredRoles.includes(user?.role);
+    // Nest's request typing may be `any` depending on setup; guard logic is still safe due to runtime checks below.
+
+    const request = context.switchToHttp().getRequest<Request>();
+    const role = request.user?.role;
+    if (!role) {
+      throw new ForbiddenException(
+        'You do not have permission to access this resource',
+      );
+    }
+    if (!Object.values(Role).includes(role)) {
+      throw new ForbiddenException(
+        'You do not have permission to access this resource',
+      );
+    }
+    const hasRole = requiredRoles.includes(role);
 
     if (!hasRole) {
-      throw new ForbiddenException('You do not have permission to access this resource');
+      throw new ForbiddenException(
+        'You do not have permission to access this resource',
+      );
     }
 
     return hasRole;

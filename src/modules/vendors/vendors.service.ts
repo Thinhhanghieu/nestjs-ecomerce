@@ -1,4 +1,8 @@
-import { Injectable, ConflictException, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  ConflictException,
+  NotFoundException,
+} from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
 
 export class CreateVendorDto {
@@ -13,12 +17,20 @@ export class VendorsService {
 
   async create(userId: string, dto: CreateVendorDto) {
     const existing = await this.prisma.vendor.findUnique({ where: { userId } });
-    if (existing) throw new ConflictException('User already has a vendor account');
-    const slugExists = await this.prisma.vendor.findUnique({ where: { shopSlug: dto.shopSlug } });
+    if (existing)
+      throw new ConflictException('User already has a vendor account');
+    const slugExists = await this.prisma.vendor.findUnique({
+      where: { shopSlug: dto.shopSlug },
+    });
     if (slugExists) throw new ConflictException('Shop slug already taken');
 
-    const vendor = await this.prisma.vendor.create({ data: { ...dto, userId } });
-    await this.prisma.user.update({ where: { id: userId }, data: { role: 'VENDOR' } });
+    const vendor = await this.prisma.vendor.create({
+      data: { ...dto, userId },
+    });
+    await this.prisma.user.update({
+      where: { id: userId },
+      data: { role: 'VENDOR' },
+    });
     return vendor;
   }
 

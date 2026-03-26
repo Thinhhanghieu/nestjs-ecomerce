@@ -1,4 +1,12 @@
-import { Controller, Get, Put, Body, Param, UseGuards, Query } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Put,
+  Body,
+  Param,
+  UseGuards,
+  Query,
+} from '@nestjs/common';
 import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { InventoryService } from './inventory.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -25,7 +33,10 @@ export class InventoryController {
   }
 
   @Put(':variantId')
-  updateStock(@Param('variantId') variantId: string, @Body() body: { quantity: number }) {
+  updateStock(
+    @Param('variantId') variantId: string,
+    @Body() body: { quantity: number },
+  ) {
     return this.inventoryService.updateStock(variantId, body.quantity);
   }
 }

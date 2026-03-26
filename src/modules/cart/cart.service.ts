@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  BadRequestException,
+} from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
 
 @Injectable()
@@ -26,7 +30,9 @@ export class CartService {
         include: {
           items: {
             include: {
-              product: { include: { images: { where: { isPrimary: true }, take: 1 } } },
+              product: {
+                include: { images: { where: { isPrimary: true }, take: 1 } },
+              },
               variant: { include: { inventory: true } },
             },
           },
@@ -37,13 +43,22 @@ export class CartService {
     return cart;
   }
 
-  async addItem(userId: string, productId: string, variantId: string, quantity: number) {
+  async addItem(
+    userId: string,
+    productId: string,
+    variantId: string,
+    quantity: number,
+  ) {
     const cart = await this.getOrCreateCart(userId);
 
-    const inventory = await this.prisma.inventory.findUnique({ where: { variantId } });
+    const inventory = await this.prisma.inventory.findUnique({
+      where: { variantId },
+    });
     const available = (inventory?.quantity ?? 0) - (inventory?.reserved ?? 0);
     if (available < quantity) {
-      throw new BadRequestException(`Only ${available} items available in stock`);
+      throw new BadRequestException(
+        `Only ${available} items available in stock`,
+      );
     }
 
     const existingItem = await this.prisma.cartItem.findUnique({

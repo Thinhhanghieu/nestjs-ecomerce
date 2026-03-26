@@ -1,4 +1,12 @@
-import { Controller, Post, Get, Body, Param, Query, UseGuards } from '@nestjs/common';
+import {
+  Controller,
+  Post,
+  Get,
+  Body,
+  Param,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
 import { ApiTags, ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
 import { PaymentsService } from './payments.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -31,7 +39,10 @@ export class PaymentsController {
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Get payment status for an order' })
-  getByOrder(@CurrentUser('id') userId: string, @Param('orderId') orderId: string) {
+  getByOrder(
+    @CurrentUser('id') userId: string,
+    @Param('orderId') orderId: string,
+  ) {
     return this.paymentsService.getByOrder(orderId, userId);
   }
 }

@@ -1,6 +1,13 @@
 import {
-  Controller, Get, Put, Delete, Body, Param, Query,
-  UseGuards, Post,
+  Controller,
+  Get,
+  Put,
+  Delete,
+  Body,
+  Param,
+  Query,
+  UseGuards,
+  Post,
 } from '@nestjs/common';
 import { ApiTags, ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
 import { UsersService } from './users.service';
@@ -10,6 +17,7 @@ import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { Role } from '@prisma/client';
+import type { AuthUser } from '../../common/types/auth-user.type';
 
 @ApiTags('Users')
 @ApiBearerAuth()
@@ -30,13 +38,16 @@ export class UsersController {
   // Profile
   @Get('profile')
   @ApiOperation({ summary: 'Get my profile' })
-  getProfile(@CurrentUser() user: any) {
+  getProfile(@CurrentUser() user: AuthUser) {
     return this.usersService.findOne(user.id);
   }
 
   @Put('profile')
   @ApiOperation({ summary: 'Update my profile' })
-  updateProfile(@CurrentUser('id') userId: string, @Body() dto: UpdateProfileDto) {
+  updateProfile(
+    @CurrentUser('id') userId: string,
+    @Body() dto: UpdateProfileDto,
+  ) {
     return this.usersService.updateProfile(userId, dto);
   }
 

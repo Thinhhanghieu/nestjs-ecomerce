@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException, ConflictException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  ConflictException,
+} from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
 import { CreateCategoryDto, UpdateCategoryDto } from './dto/category.dto';
 
@@ -46,7 +50,9 @@ export class CategoriesService {
   }
 
   async create(dto: CreateCategoryDto) {
-    const exists = await this.prisma.category.findUnique({ where: { slug: dto.slug } });
+    const exists = await this.prisma.category.findUnique({
+      where: { slug: dto.slug },
+    });
     if (exists) throw new ConflictException('Slug already exists');
     return this.prisma.category.create({ data: dto });
   }
@@ -56,6 +62,9 @@ export class CategoriesService {
   }
 
   async remove(id: string) {
-    return this.prisma.category.update({ where: { id }, data: { isActive: false } });
+    return this.prisma.category.update({
+      where: { id },
+      data: { isActive: false },
+    });
   }
 }

@@ -1,19 +1,31 @@
 import {
-  Controller, Get, Post, Put, Body, Param, Query, UseGuards,
+  Controller,
+  Get,
+  Post,
+  Put,
+  Body,
+  Param,
+  Query,
+  UseGuards,
 } from '@nestjs/common';
 import { ApiTags, ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
 import { ProductsService } from './products.service';
-import { CreateProductDto, UpdateProductDto, QueryProductDto } from './dto/product.dto';
+import {
+  CreateProductDto,
+  UpdateProductDto,
+  QueryProductDto,
+} from './dto/product.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { Role } from '@prisma/client';
+import type { AuthUser } from '../../common/types/auth-user.type';
 
 @ApiTags('Products')
 @Controller('products')
 export class ProductsController {
-  constructor(private readonly productsService: ProductsService) { }
+  constructor(private readonly productsService: ProductsService) {}
 
   @Get()
   @ApiOperation({ summary: 'List products with filters' })
@@ -44,8 +56,8 @@ export class ProductsController {
   @Roles(Role.VENDOR, Role.ADMIN, Role.SUPER_ADMIN)
   @ApiBearerAuth()
   @ApiOperation({ summary: '[Vendor] Create a product' })
-  create(@CurrentUser() user: any, @Body() dto: CreateProductDto) {
-    return this.productsService.create(user.vendor?.id || user.id, dto);
+  create(@CurrentUser() user: AuthUser, @Body() dto: CreateProductDto) {
+    return this.productsService.create(user.vendor?.id ?? user.id, dto);
   }
 
   @Put(':id')
@@ -55,7 +67,7 @@ export class ProductsController {
   @ApiOperation({ summary: '[Vendor/Admin] Update a product' })
   update(
     @Param('id') id: string,
-    @CurrentUser() user: any,
+    @CurrentUser() user: AuthUser,
     @Body() dto: UpdateProductDto,
   ) {
     return this.productsService.update(id, user.id, user.role, dto);

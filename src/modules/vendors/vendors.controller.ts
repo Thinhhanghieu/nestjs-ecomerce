@@ -1,4 +1,12 @@
-import { Controller, Get, Post, Put, Body, Param, UseGuards } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Put,
+  Body,
+  Param,
+  UseGuards,
+} from '@nestjs/common';
 import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { VendorsService, CreateVendorDto } from './vendors.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -26,7 +34,10 @@ export class VendorsController {
   @Put('me')
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
-  update(@CurrentUser('id') userId: string, @Body() dto: Partial<CreateVendorDto>) {
+  update(
+    @CurrentUser('id') userId: string,
+    @Body() dto: Partial<CreateVendorDto>,
+  ) {
     return this.vendorsService.update(userId, dto);
   }
 

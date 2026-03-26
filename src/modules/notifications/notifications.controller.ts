@@ -12,7 +12,11 @@ export class NotificationsController {
   constructor(private readonly notificationsService: NotificationsService) {}
 
   @Get()
-  findAll(@CurrentUser('id') userId: string, @Query('page') page = 1, @Query('limit') limit = 20) {
+  findAll(
+    @CurrentUser('id') userId: string,
+    @Query('page') page = 1,
+    @Query('limit') limit = 20,
+  ) {
     return this.notificationsService.findAll(userId, +page, +limit);
   }
 

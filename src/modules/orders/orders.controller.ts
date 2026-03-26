@@ -1,5 +1,12 @@
 import {
-  Controller, Get, Post, Put, Body, Param, Query, UseGuards,
+  Controller,
+  Get,
+  Post,
+  Put,
+  Body,
+  Param,
+  Query,
+  UseGuards,
 } from '@nestjs/common';
 import { ApiTags, ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
 import { OrdersService, CreateOrderDto } from './orders.service';
@@ -49,7 +56,11 @@ export class OrdersController {
   @UseGuards(RolesGuard)
   @Roles(Role.ADMIN, Role.SUPER_ADMIN)
   @ApiOperation({ summary: '[Admin] Get all orders' })
-  adminFindAll(@Query('status') status?: OrderStatus, @Query('page') page = 1, @Query('limit') limit = 20) {
+  adminFindAll(
+    @Query('status') status?: OrderStatus,
+    @Query('page') page = 1,
+    @Query('limit') limit = 20,
+  ) {
     return this.ordersService.adminFindAll(status, +page, +limit);
   }
 

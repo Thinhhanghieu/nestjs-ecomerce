@@ -22,7 +22,9 @@ export class InventoryService {
       where: { quantity: { lte: threshold } },
       include: {
         variant: {
-          include: { product: { select: { id: true, name: true, slug: true } } },
+          include: {
+            product: { select: { id: true, name: true, slug: true } },
+          },
         },
       },
     });

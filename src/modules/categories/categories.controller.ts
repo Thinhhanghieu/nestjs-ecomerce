@@ -1,4 +1,13 @@
-import { Controller, Get, Post, Put, Delete, Body, Param, UseGuards } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Put,
+  Delete,
+  Body,
+  Param,
+  UseGuards,
+} from '@nestjs/common';
 import { ApiTags, ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
 import { CategoriesService } from './categories.service';
 import { CreateCategoryDto, UpdateCategoryDto } from './dto/category.dto';
@@ -14,22 +23,30 @@ export class CategoriesController {
 
   @Get()
   @ApiOperation({ summary: 'Get all active categories' })
-  findAll() { return this.categoriesService.findAll(); }
+  findAll() {
+    return this.categoriesService.findAll();
+  }
 
   @Get('tree')
   @ApiOperation({ summary: 'Get category tree (nested)' })
-  findTree() { return this.categoriesService.findTree(); }
+  findTree() {
+    return this.categoriesService.findTree();
+  }
 
   @Get(':slug')
   @ApiOperation({ summary: 'Get category by slug' })
-  findOne(@Param('slug') slug: string) { return this.categoriesService.findOne(slug); }
+  findOne(@Param('slug') slug: string) {
+    return this.categoriesService.findOne(slug);
+  }
 
   @Post()
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(Role.ADMIN, Role.SUPER_ADMIN)
   @ApiBearerAuth()
   @ApiOperation({ summary: '[Admin] Create category' })
-  create(@Body() dto: CreateCategoryDto) { return this.categoriesService.create(dto); }
+  create(@Body() dto: CreateCategoryDto) {
+    return this.categoriesService.create(dto);
+  }
 
   @Put(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
@@ -45,5 +62,7 @@ export class CategoriesController {
   @Roles(Role.ADMIN, Role.SUPER_ADMIN)
   @ApiBearerAuth()
   @ApiOperation({ summary: '[Admin] Deactivate category' })
-  remove(@Param('id') id: string) { return this.categoriesService.remove(id); }
+  remove(@Param('id') id: string) {
+    return this.categoriesService.remove(id);
+  }
 }

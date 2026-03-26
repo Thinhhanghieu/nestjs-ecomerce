@@ -6,20 +6,32 @@ export class WishlistService {
   constructor(private prisma: PrismaService) {}
 
   async get(userId: string) {
-    const includeQuery = { items: { include: { product: { include: { images: { where: { isPrimary: true }, take: 1 } } } } } };
+    const includeQuery = {
+      items: {
+        include: {
+          product: {
+            include: { images: { where: { isPrimary: true }, take: 1 } },
+          },
+        },
+      },
+    };
     let wishlist = await this.prisma.wishlist.findUnique({
       where: { userId },
       include: includeQuery,
     });
     if (!wishlist) {
-      wishlist = await this.prisma.wishlist.create({ data: { userId }, include: includeQuery });
+      wishlist = await this.prisma.wishlist.create({
+        data: { userId },
+        include: includeQuery,
+      });
     }
     return wishlist;
   }
 
   async toggle(userId: string, productId: string) {
     let wishlist = await this.prisma.wishlist.findUnique({ where: { userId } });
-    if (!wishlist) wishlist = await this.prisma.wishlist.create({ data: { userId } });
+    if (!wishlist)
+      wishlist = await this.prisma.wishlist.create({ data: { userId } });
 
     const existing = await this.prisma.wishlistItem.findFirst({
       where: { wishlistId: wishlist.id, productId },
@@ -30,7 +42,9 @@ export class WishlistService {
       return { action: 'removed', productId };
     }
 
-    await this.prisma.wishlistItem.create({ data: { wishlistId: wishlist.id, productId } });
+    await this.prisma.wishlistItem.create({
+      data: { wishlistId: wishlist.id, productId },
+    });
     return { action: 'added', productId };
   }
 }

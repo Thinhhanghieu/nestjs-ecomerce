@@ -4,7 +4,6 @@ import {
   Body,
   UseGuards,
   Get,
-  Req,
   HttpCode,
   HttpStatus,
 } from '@nestjs/common';
@@ -12,7 +11,9 @@ import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import { AuthService } from './auth.service';
 import { RegisterDto, LoginDto, RefreshTokenDto } from './dto/auth.dto';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
+import { JwtRefreshGuard } from './guards/jwt-refresh.guard';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
+import type { AuthUser } from '../../common/types/auth-user.type';
 
 @ApiTags('Auth')
 @Controller('auth')
@@ -35,7 +36,8 @@ export class AuthController {
   @Post('refresh')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Refresh access token' })
-  refresh(@Body() dto: RefreshTokenDto, @CurrentUser('sub') userId: string) {
+  @UseGuards(JwtRefreshGuard)
+  refresh(@Body() dto: RefreshTokenDto, @CurrentUser('id') userId: string) {
     return this.authService.refreshTokens(userId, dto.refreshToken);
   }
 
@@ -44,7 +46,7 @@ export class AuthController {
   @ApiBearerAuth()
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Logout current user' })
-  logout(@CurrentUser('sub') userId: string) {
+  logout(@CurrentUser('id') userId: string) {
     return this.authService.logout(userId);
   }
 
@@ -52,7 +54,7 @@ export class AuthController {
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Get current authenticated user' })
-  me(@CurrentUser() user: any) {
+  me(@CurrentUser() user?: AuthUser) {
     return user;
   }
 }

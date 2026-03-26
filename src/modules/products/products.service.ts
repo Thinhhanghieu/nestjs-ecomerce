@@ -1,7 +1,15 @@
-import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  ForbiddenException,
+} from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
-import { CreateProductDto, UpdateProductDto, QueryProductDto } from './dto/product.dto';
-import { Role } from '@prisma/client';
+import {
+  CreateProductDto,
+  UpdateProductDto,
+  QueryProductDto,
+} from './dto/product.dto';
+import { Prisma, Role } from '@prisma/client';
 
 @Injectable()
 export class ProductsService {
@@ -9,15 +17,22 @@ export class ProductsService {
 
   async findAll(query: QueryProductDto) {
     const {
-      search, categoryId, vendorId, status = 'ACTIVE',
-      minPrice, maxPrice, isFeatured,
-      sortBy = 'createdAt', sortOrder = 'desc',
-      page = 1, limit = 20,
+      search,
+      categoryId,
+      vendorId,
+      status = 'ACTIVE',
+      minPrice,
+      maxPrice,
+      isFeatured,
+      sortBy = 'createdAt',
+      sortOrder = 'desc',
+      page = 1,
+      limit = 20,
     } = query;
 
     const skip = (page - 1) * limit;
 
-    const where: any = {
+    const where: Prisma.ProductWhereInput = {
       status,
       ...(isFeatured !== undefined && { isFeatured }),
       ...(categoryId && { categoryId }),
@@ -41,7 +56,9 @@ export class ProductsService {
         where,
         skip,
         take: +limit,
-        orderBy: { [sortBy]: sortOrder },
+        orderBy: {
+          [sortBy]: sortOrder,
+        } as Prisma.ProductOrderByWithRelationInput,
         include: {
           images: { where: { isPrimary: true }, take: 1 },
           category: { select: { id: true, name: true, slug: true } },
@@ -52,7 +69,13 @@ export class ProductsService {
       this.prisma.product.count({ where }),
     ]);
 
-    return { data, total, page: +page, limit: +limit, totalPages: Math.ceil(total / limit) };
+    return {
+      data,
+      total,
+      page: +page,
+      limit: +limit,
+      totalPages: Math.ceil(total / limit),
+    };
   }
 
   async findOne(slug: string) {
@@ -65,12 +88,18 @@ export class ProductsService {
           include: { inventory: true },
         },
         category: true,
-        vendor: { select: { id: true, shopName: true, shopSlug: true, logoUrl: true } },
+        vendor: {
+          select: { id: true, shopName: true, shopSlug: true, logoUrl: true },
+        },
         tags: true,
         reviews: {
           take: 5,
           orderBy: { createdAt: 'desc' },
-          include: { user: { select: { firstName: true, lastName: true, avatarUrl: true } } },
+          include: {
+            user: {
+              select: { firstName: true, lastName: true, avatarUrl: true },
+            },
+          },
         },
       },
     });
@@ -104,7 +133,12 @@ export class ProductsService {
     return product;
   }
 
-  async update(id: string, userId: string, userRole: Role, dto: UpdateProductDto) {
+  async update(
+    id: string,
+    userId: string,
+    userRole: Role,
+    dto: UpdateProductDto,
+  ) {
     const product = await this.prisma.product.findUnique({ where: { id } });
     if (!product) throw new NotFoundException('Product not found');
 
@@ -116,7 +150,8 @@ export class ProductsService {
       }
     }
 
-    const { variants, tagIds, ...productData } = dto;
+    const { tagIds, variants, ...productData } = dto;
+    void variants;
     return this.prisma.product.update({
       where: { id },
       data: {
