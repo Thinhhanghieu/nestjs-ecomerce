@@ -1,0 +1,50 @@
+:root {
+  /* Colors - Digital Curator Palette */
+  --color-primary: #a6392e;
+  --color-primary-container: #f87666;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #6c0e0a;
+  
+  --color-background: #f9f9ff;
+  --color-surface: #f9f9ff;
+  --color-surface-container-low: #f0f3ff;
+  --color-surface-container: #e7eefe;
+  --color-surface-container-high: #dbe4f8;
+  --color-surface-container-highest: #cfd9f2;
+  --color-surface-container-lowest: #ffffff;
+  
+  --color-outline: #8b716e;
+  --color-outline-variant: rgba(222, 192, 187, 0.15); /* Ghost Border */
+  
+  --color-on-surface: #151c27;
+  --color-on-surface-variant: #57423e;
+  
+  --color-tertiary: #006b54; /* Status Orb / Success */
+
+  /* Typography */
+  --font-display: 'Manrope', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Spacing */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-10: 2.5rem;
+  --spacing-12: 3rem;
+  --spacing-24: 6rem;
+
+  /* Radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* Effects */
+  --shadow-ambient: 0px 12px 32px rgba(21, 28, 39, 0.04);
+  --transition-buttery: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --gradient-primary: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-container) 100%);
+}
