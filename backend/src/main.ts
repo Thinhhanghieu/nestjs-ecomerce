@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
@@ -15,7 +16,15 @@ async function bootstrap() {
 
   // CORS
   app.enableCors({
-    origin: process.env.CLIENT_URL || 'http://localhost:3001',
+    origin: (origin, callback) => {
+      // Allow if no origin (mobile/curl) or if it's any localhost/127.0.0.1
+      if (!origin || /localhost|127\.0\.0\.1/.test(origin)) {
+        callback(null, true);
+      } else {
+        console.error(`🔒 CORS blocked origin: ${origin}`);
+        callback(new Error('Not allowed by CORS'));
+      }
+    },
     credentials: true,
   });
 

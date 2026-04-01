@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/ECO1176-THINHND/.claude/**)",
+      "WebFetch(domain:stitch.withgoogle.com)",
+      "Bash(find:*)",
+      "Bash(claude mcp:*)",
+      "mcp__stitch__list_projects",
+      "mcp__stitch__list_screens"
+    ]
+  }
+}

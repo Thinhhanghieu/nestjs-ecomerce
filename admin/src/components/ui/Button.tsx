@@ -5,6 +5,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   size?: 'sm' | 'md' | 'lg';
   fullWidth?: boolean;
   leftIcon?: React.ReactNode;
+  loading?: boolean;
   children: React.ReactNode;
 }
 
@@ -13,9 +14,11 @@ export const Button: React.FC<ButtonProps> = ({
   size = 'md',
   fullWidth = false,
   leftIcon,
+  loading = false,
   children,
   className,
   style,
+  disabled,
   ...props
 }) => {
   const baseStyle: React.CSSProperties = {
@@ -34,9 +37,10 @@ export const Button: React.FC<ButtonProps> = ({
         : size === 'lg'
         ? '0.875rem 2rem'
         : '0.625rem 1.5rem',
-    cursor: 'pointer',
+    cursor: loading || disabled ? 'not-allowed' : 'pointer',
     border: 'none',
     width: fullWidth ? '100%' : 'auto',
+    opacity: loading || disabled ? 0.7 : 1,
   };
 
   const variants: Record<string, React.CSSProperties> = {
@@ -63,7 +67,9 @@ export const Button: React.FC<ButtonProps> = ({
     <button
       style={{ ...baseStyle, ...variants[variant], ...style }}
       className={`btn-${variant} ${className || ''}`}
+      disabled={loading || disabled}
       onMouseOver={(e) => {
+        if (loading || disabled) return;
         (e.currentTarget as HTMLElement).style.transform = 'scale(1.02)';
         if (variant === 'primary') {
           (e.currentTarget as HTMLElement).style.boxShadow =
@@ -79,8 +85,24 @@ export const Button: React.FC<ButtonProps> = ({
       }}
       {...props}
     >
-      {leftIcon && <span style={{ display: 'flex', alignItems: 'center' }}>{leftIcon}</span>}
-      {children}
+      {loading ? (
+        <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <span className="spinner" style={{ 
+            width: '16px', 
+            height: '16px', 
+            border: '2px solid rgba(255,255,255,0.3)', 
+            borderTopColor: 'white', 
+            borderRadius: '50%', 
+            animation: 'spin 1s linear infinite' 
+          }} />
+          {children}
+        </span>
+      ) : (
+        <>
+          {leftIcon && <span style={{ display: 'flex', alignItems: 'center' }}>{leftIcon}</span>}
+          {children}
+        </>
+      )}
     </button>
   );
 };

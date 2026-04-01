@@ -47,14 +47,21 @@ export const Input: React.FC<InputProps> = ({ label, className, ...props }) => {
       <label style={labelStyle}>{label}</label>
       <input
         style={inputStyle}
-        onFocus={() => setIsFocused(true)}
+        className={className}
+        {...props}
+        onFocus={(e) => {
+          setIsFocused(true);
+          props.onFocus?.(e);
+        }}
         onBlur={(e) => {
           setIsFocused(false);
           setHasValue(!!e.target.value);
+          props.onBlur?.(e);
         }}
-        onChange={(e) => setHasValue(!!e.target.value)}
-        className={className}
-        {...props}
+        onChange={(e) => {
+          setHasValue(!!e.target.value);
+          props.onChange?.(e);
+        }}
       />
     </div>
   );

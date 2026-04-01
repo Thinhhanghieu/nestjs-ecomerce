@@ -13,7 +13,7 @@ import { Prisma, Role } from '@prisma/client';
 
 @Injectable()
 export class ProductsService {
-  constructor(private prisma: PrismaService) {}
+  constructor(private prisma: PrismaService) { }
 
   async findAll(query: QueryProductDto) {
     const {
@@ -176,6 +176,7 @@ export class ProductsService {
   }
 
   async getBestSellers(limit = 10) {
+    console.log('getBestSellers');
     return this.prisma.product.findMany({
       where: { status: 'ACTIVE' },
       take: limit,

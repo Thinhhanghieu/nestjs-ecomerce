@@ -47,3 +47,25 @@ button {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-outline);
 }
+
+/* Animations */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Responsive Utilities */
+@media (max-width: 640px) {
+  .header-user-info {
+    display: none !important;
+  }
+  .mobile-user-details {
+    display: block !important;
+  }
+}
+
+@media (min-width: 641px) {
+  .header-title {
+    display: block !important;
+  }
+}

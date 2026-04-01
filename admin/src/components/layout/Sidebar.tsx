@@ -1,8 +1,10 @@
 import React from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
+import { useAuth } from '../../contexts/AuthContext';
+import { Button } from '../ui/Button';
 
 const navItems = [
-  { label: 'Dashboard', icon: '◉', to: '/' },
+  { label: 'Dashboard', icon: '◉', to: '/dashboard' },
   { label: 'Products', icon: '▣', to: '/products' },
   { label: 'Orders', icon: '⊞', to: '/orders' },
   { label: 'Customers', icon: '◎', to: '/customers' },
@@ -14,6 +16,7 @@ const navItems = [
 
 export const Sidebar: React.FC = () => {
   const location = useLocation();
+  const { logout } = useAuth();
 
   return (
     <aside
@@ -54,8 +57,8 @@ export const Sidebar: React.FC = () => {
       <nav style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem', flex: 1 }}>
         {navItems.map((item) => {
           const isActive =
-            item.to === '/'
-              ? location.pathname === '/'
+            item.to === '/dashboard'
+              ? location.pathname === '/dashboard' || location.pathname === '/'
               : location.pathname.startsWith(item.to);
 
           return (
@@ -111,6 +114,21 @@ export const Sidebar: React.FC = () => {
           );
         })}
       </nav>
+
+      {/* Logout Button */}
+      <Button
+        variant="danger"
+        onClick={logout}
+        fullWidth
+        style={{
+          marginTop: 'auto',
+          marginBottom: '1rem',
+          justifyContent: 'flex-start',
+        }}
+        leftIcon={<span style={{ width: '20px', display: 'flex', justifyContent: 'center' }}>🚪</span>}
+      >
+        Sign Out
+      </Button>
 
       {/* Footer */}
       <div
