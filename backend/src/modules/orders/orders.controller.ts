@@ -52,6 +52,14 @@ export class OrdersController {
   }
 
   // Admin routes
+  @Get('admin/:id')
+  @UseGuards(RolesGuard)
+  @Roles(Role.ADMIN, Role.SUPER_ADMIN)
+  @ApiOperation({ summary: '[Admin] Get order detail' })
+  adminFindOne(@Param('id') id: string) {
+    return this.ordersService.adminFindOne(id);
+  }
+
   @Get('admin/all')
   @UseGuards(RolesGuard)
   @Roles(Role.ADMIN, Role.SUPER_ADMIN)

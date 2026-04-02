@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Card } from '../components/ui/Card';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
@@ -58,11 +59,12 @@ const columns: Column<Order>[] = [
   },
   {
     key: 'actions', header: '', width: '100px',
-    render: () => <Button size="sm" variant="ghost">Details</Button>,
+    render: (row) => <Button size="sm" variant="ghost" onClick={() => navigate(`/orders/${row.id}`)}>Details</Button>,
   },
 ];
 
 export const OrdersPage: React.FC = () => {
+  const navigate = useNavigate();
   const [activeFilter, setActiveFilter] = useState<string>('all');
   const filtered = activeFilter === 'all' ? mockOrders : mockOrders.filter((o) => o.status === activeFilter);
 

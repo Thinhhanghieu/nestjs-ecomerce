@@ -1,0 +1,12 @@
+
+> storefront@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.1 (Turbopack)
+- Local:         http://localhost:3001
+- Network:       http://10.1.33.33:3001
+✓ Ready in 5.8s
+
+○ Compiling / ...
+ GET / 200 in 3.6s (next.js: 3.5s, application-code: 40ms)
+ GET / 200 in 16ms (next.js: 5ms, application-code: 11ms)

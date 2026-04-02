@@ -13,7 +13,7 @@ import { Prisma, Role } from '@prisma/client';
 
 @Injectable()
 export class ProductsService {
-  constructor(private prisma: PrismaService) { }
+  constructor(private prisma: PrismaService) {}
 
   async findAll(query: QueryProductDto) {
     const {
@@ -183,5 +183,19 @@ export class ProductsService {
       include: { images: { where: { isPrimary: true }, take: 1 } },
       orderBy: { totalSold: 'desc' },
     });
+  }
+
+  async delete(id: string, userId: string, userRole: Role) {
+    const product = await this.prisma.product.findUnique({ where: { id } });
+    if (!product) throw new NotFoundException('Product not found');
+
+    if (userRole === Role.VENDOR) {
+      const vendor = await this.prisma.vendor.findUnique({ where: { userId } });
+      if (!vendor || product.vendorId !== vendor.id) {
+        throw new ForbiddenException('Not your product');
+      }
+    }
+
+    return this.prisma.product.delete({ where: { id } });
   }
 }

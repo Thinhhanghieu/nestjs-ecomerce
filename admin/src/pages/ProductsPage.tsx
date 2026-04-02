@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Card } from '../components/ui/Card';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
@@ -79,7 +80,7 @@ const columns: Column<Product>[] = [
     width: '140px',
     render: () => (
       <div style={{ display: 'flex', gap: '0.5rem' }}>
-        <Button size="sm" variant="secondary">Edit</Button>
+        <Button size="sm" variant="secondary" onClick={() => navigate(`/products/${row.id}/edit`)}>Edit</Button>
         <Button size="sm" variant="ghost">View</Button>
       </div>
     ),
@@ -87,6 +88,7 @@ const columns: Column<Product>[] = [
 ];
 
 export const ProductsPage: React.FC = () => {
+  const navigate = useNavigate();
   const [search, setSearch] = useState('');
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
@@ -124,7 +126,7 @@ export const ProductsPage: React.FC = () => {
       <PageHeader
         title="Products"
         subtitle={`${products.length} products in your catalog.`}
-        actions={<Button leftIcon={<span>+</span>}>Add Product</Button>}
+        actions={<Button leftIcon={<span>+</span>} onClick={() => navigate('/products/new')}>Add Product</Button>}
       />
       <Card>
         <div style={{ marginBottom: '1.5rem', display: 'flex', gap: '1rem' }}>

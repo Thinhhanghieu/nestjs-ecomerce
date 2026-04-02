@@ -54,4 +54,28 @@ export class VendorsService {
     if (!vendor) throw new NotFoundException('Vendor account not found');
     return this.prisma.vendor.update({ where: { id: vendor.id }, data: dto });
   }
+
+  async adminFindAll(page = 1, limit = 20) {
+    const skip = (page - 1) * limit;
+    const [data, total] = await Promise.all([
+      this.prisma.vendor.findMany({
+        skip,
+        take: limit,
+        orderBy: { createdAt: 'desc' },
+        include: {
+          user: {
+            select: {
+              email: true,
+              firstName: true,
+              lastName: true,
+              isVerified: true,
+            },
+          },
+          _count: { select: { products: true } },
+        },
+      }),
+      this.prisma.vendor.count(),
+    ]);
+    return { data, total, page, limit };
+  }
 }

@@ -1,12 +1,28 @@
 {
   "permissions": {
     "allow": [
+      "Bash(*)",
       "Read(//c/Users/ECO1176-THINHND/.claude/**)",
       "WebFetch(domain:stitch.withgoogle.com)",
       "Bash(find:*)",
       "Bash(claude mcp:*)",
       "mcp__stitch__list_projects",
-      "mcp__stitch__list_screens"
+      "mcp__stitch__list_screens",
+      "Bash(cd backend:*)",
+      "Bash(node:*)",
+      "Bash(npx ts-node:*)",
+      "Read(//tmp/**)",
+      "Bash(powershell -Command \"cd backend; npx ts-node -r tsconfig-paths/register prisma/seed.ts\")",
+      "Bash(powershell -Command \"cd C:/Users/ECO1176-THINHND/Desktop/learning/e-comcence-nestjs/backend; npx ts-node -r tsconfig-paths/register prisma/seed.ts\")",
+      "Bash(cmd /c \"npx ts-node -r tsconfig-paths/register prisma/seed.ts\")",
+      "Bash(powershell -Command \"cd 'C:/Users/ECO1176-THINHND/Desktop/learning/e-comcence-nestjs/backend'; npx ts-node -r tsconfig-paths/register prisma/seed.ts 2>&1 | Out-File -FilePath 'C:/Users/ECO1176-THINHND/Desktop/learning/e-comcence-nestjs/seed_out.txt' -Encoding UTF8; Get-Content 'C:/Users/ECO1176-THINHND/Desktop/learning/e-comcence-nestjs/seed_out.txt'\")",
+      "Bash(cmd /c \"cd C:\\\\Users\\\\ECO1176-THINHND\\\\Desktop\\\\learning\\\\e-comcence-nestjs && run_seed.bat\")",
+      "Bash(powershell -ExecutionPolicy Bypass -File \"C:/Users/ECO1176-THINHND/Desktop/learning/e-comcence-nestjs/run_seed.ps1\")"
     ]
-  }
+  },
+  "enabledPlugins": {
+    "document-skills@anthropic-agent-skills": true,
+    "example-skills@anthropic-agent-skills": true
+  },
+  "effortLevel": "high"
 }

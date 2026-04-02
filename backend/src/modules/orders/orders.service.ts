@@ -202,6 +202,31 @@ export class OrdersService {
     });
   }
 
+  async adminFindOne(id: string) {
+    const order = await this.prisma.order.findUnique({
+      where: { id },
+      include: {
+        user: {
+          select: { id: true, email: true, firstName: true, lastName: true },
+        },
+        items: {
+          include: {
+            product: {
+              include: { images: { where: { isPrimary: true }, take: 1 } },
+            },
+            variant: true,
+          },
+        },
+        address: true,
+        coupon: true,
+        payment: true,
+        statusHistory: { orderBy: { createdAt: 'desc' } },
+      },
+    });
+    if (!order) throw new NotFoundException('Order not found');
+    return order;
+  }
+
   // Admin
   async adminFindAll(status?: OrderStatus, page = 1, limit = 20) {
     const skip = (page - 1) * limit;

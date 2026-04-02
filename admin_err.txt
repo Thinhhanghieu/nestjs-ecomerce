@@ -1,0 +1,8 @@
+[2m8:42:29 am[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [31m[Unhandled error] [1mSyntaxError[22m: The requested module '/src/api/products.ts' does not provide an export named 'categoriesApi'
+[39m
+[2m8:47:17 am[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [31m[Unhandled error] [1mSyntaxError[22m: The requested module '/src/api/products.ts' does not provide an export named 'categoriesApi'
+[39m
+[2m8:47:21 am[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [31m[Unhandled error] [1mSyntaxError[22m: The requested module '/src/api/products.ts' does not provide an export named 'categoriesApi'
+[39m
+[2m8:47:22 am[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [31m[Unhandled error] [1mSyntaxError[22m: The requested module '/src/api/products.ts' does not provide an export named 'categoriesApi'
+[39m
